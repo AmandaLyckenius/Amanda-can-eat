@@ -1,11 +1,48 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { Button, StyleSheet, Text, View, Image } from 'react-native';
+import { launchCameraAsync } from 'expo-image-picker';
+import { launchImageLibraryAsync } from 'expo-image-picker';
+import { requestMediaLibraryPermissionsAsync } from 'expo-image-picker';
+import { requestCameraPermissionsAsync } from 'expo-image-picker';
 
 export default function App() {
+
+
+  const [image, setImage] = useState<string | null>(null);
+
+  const pickImage = async () => {
+
+    requestCameraPermissionsAsync();
+    launchCameraAsync();
+
+
+    console.log("knappen trycktes")
+  }
+
+  const chooseImage = async () => {
+
+    requestMediaLibraryPermissionsAsync();
+    launchImageLibraryAsync();
+
+    if (launchImageLibraryAsync != null){
+      
+    }
+    
+  }
+
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
+     
+      <Text>Can Amanda eat</Text>
+
+      <Button title='Take photo' onPress={pickImage}></Button>
+
+      <Button title="Choose image from gallery" onPress={chooseImage}></Button>
+
+      {image && <Image source={{ uri: image }} style={{ width: 200, height: 200 }} />}
+
     </View>
   );
 }
