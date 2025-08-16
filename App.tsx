@@ -13,20 +13,28 @@ export default function App() {
 
   const pickImage = async () => {
 
-    requestCameraPermissionsAsync();
-    launchCameraAsync();
+    const permission = await requestCameraPermissionsAsync();
 
+    if (permission.granted){
+      const result = await launchCameraAsync();
 
+      if (!result.canceled){
+        setImage(result.assets[0].uri)
+      }
+    }
     console.log("knappen trycktes")
   }
 
   const chooseImage = async () => {
+    const permission = await requestMediaLibraryPermissionsAsync();
 
-    requestMediaLibraryPermissionsAsync();
-    launchImageLibraryAsync();
+    if (permission.granted){
+      const result = await launchImageLibraryAsync();
 
-    if (launchImageLibraryAsync != null){
-      
+      if (!result.canceled) {
+        setImage(result.assets[0].uri)
+      }
+
     }
     
   }
