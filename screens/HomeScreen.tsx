@@ -1,13 +1,14 @@
 import { launchCameraAsync, launchImageLibraryAsync, requestCameraPermissionsAsync, requestMediaLibraryPermissionsAsync } from "expo-image-picker";
 import { useState } from "react";
 import { View, Text, Button, Image, StyleSheet } from "react-native";
+import ImagePickerButton from "../components/ImagePickerButton";
 
 export default function HomeScreen() {
 
 
     const [image, setImage] = useState<string | null>(null);
 
-    const pickImage = async () => {
+    const takePicture = async () => {
 
     const permission = await requestCameraPermissionsAsync();
 
@@ -39,10 +40,9 @@ export default function HomeScreen() {
     return(
         <View>
             <Text>Can Amanda eat</Text>
-            
-            <Button title='Take photo' onPress={pickImage}></Button>
-            
-            <Button title="Choose image from gallery" onPress={chooseImage}></Button>
+
+            <ImagePickerButton label={"Take picture"} onPress={takePicture }/>
+            <ImagePickerButton label={"Choose picture from gallery"} onPress={chooseImage}/>
             
             {image && <Image source={{ uri: image }} style={{ width: 200, height: 200 }} />}
         </View>
